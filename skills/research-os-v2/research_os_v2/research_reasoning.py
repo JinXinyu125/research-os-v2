@@ -9,6 +9,7 @@ from typing import Any
 
 from .obsidian_io import write_research_gap_report
 from .renderer import render_research_gap_report
+from .validator import validate_phase2_traceability
 
 SECTION_HEADINGS = {
     "Abstract": "abstract",
@@ -68,7 +69,7 @@ def read_obsidian_paper_notes(vault_path: str | Path) -> list[dict[str, Any]]:
 
 def _clean_entry(line: str) -> str:
     stripped = line.strip()
-    if stripped.startswith("* "):
+    if stripped.startswith("* ") or stripped.startswith("- "):
         return stripped[2:].strip()
     return stripped
 
@@ -317,5 +318,6 @@ def analyze_obsidian_for_research_gaps(vault_path: str | Path) -> Path:
     contradictions = detect_contradictions(evidence_units)
     gaps = detect_research_gaps(patterns, contradictions, evidence_units)
     ideas = generate_research_ideas(gaps, evidence_units)
+    validate_phase2_traceability(gaps, ideas)
     report = render_research_gap_report(concepts, patterns, contradictions, gaps, ideas, evidence_units)
     return write_research_gap_report(report, vault_path)

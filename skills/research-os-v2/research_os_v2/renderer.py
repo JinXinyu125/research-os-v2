@@ -29,7 +29,7 @@ REPORT_SECTION_TITLES = (
 
 
 def _render_lines(lines: list[str]) -> str:
-    return "\n".join(f"* {line}" for line in lines if line)
+    return "\n".join(f"- {line}" for line in lines if line)
 
 
 def render_paper_markdown(section_map: dict[str, Any]) -> str:
