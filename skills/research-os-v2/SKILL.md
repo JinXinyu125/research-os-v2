@@ -21,6 +21,8 @@ Use this skill when the user wants to:
 - Do not use external literature knowledge, network calls, embeddings, vector stores, autonomous agents, planners, databases, or memory graphs.
 - Every generated Phase 2 idea must cite at least one source Markdown filename.
 - If evidence is insufficient, write: `Insufficient evidence in current Obsidian notes.`
+- Validate Phase 1 output with `validate_output(...)` before writing notes. Reject missing sections, generated summary markers, modified annotations, and any content line not present in the input strings.
+- Validate Phase 2 gaps and ideas with `validate_phase2_traceability(...)`. Reject any generated gap or idea that lacks source-file traceability.
 
 ## Public Python Interface
 

@@ -9,21 +9,12 @@ from .classifier import classify_section
 from .obsidian_io import sanitize_filename, write_obsidian_note
 from .renderer import render_paper_markdown
 from .research_reasoning import analyze_obsidian_for_research_gaps
+from .validator import format_annotation, phase1_allowed_texts, validate_output
 from .zotero_parser import normalize_zotero_item
 
 
 def _annotation_line(annotation: dict[str, Any]) -> str:
-    text = str(annotation.get("text") or "")
-    page = annotation.get("page")
-    annotation_type = annotation.get("type")
-    meta: list[str] = []
-    if page not in (None, ""):
-        meta.append(f"p. {page}")
-    if annotation_type:
-        meta.append(str(annotation_type))
-    if meta:
-        return f"[{' | '.join(meta)}] {text}"
-    return text
+    return format_annotation(annotation)
 
 
 def build_section_map(zotero_item: dict[str, Any]) -> dict[str, Any]:
@@ -67,6 +58,11 @@ def export_zotero_to_obsidian(items: list[dict[str, Any]], vault_path: str | Pat
         normalized = normalize_zotero_item(raw_item)
         section_map = build_section_map(normalized)
         markdown_text = render_paper_markdown(section_map)
+        validate_output(
+            markdown_text,
+            source_texts=phase1_allowed_texts(normalized),
+            annotations=normalized.get("annotations") or [],
+        )
         output_path = papers_dir / sanitize_filename(str(section_map["title"]))
         written_paths.append(write_obsidian_note(markdown_text, output_path))
 

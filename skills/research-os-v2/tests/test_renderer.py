@@ -32,12 +32,12 @@ class RendererTests(unittest.TestCase):
 
         self.assertIn("# Paper A", markdown)
         self.assertIn("## Methods", markdown)
-        self.assertIn("* Method: regression model", markdown)
-        self.assertIn("* Results showed increased signal", markdown)
-        self.assertIn("* Limitation: small sample", markdown)
-        self.assertIn("* Maybe future hypothesis", markdown)
-        self.assertIn("* My own takeaway", markdown)
-        self.assertIn("* [p. 3 | highlight] Raw highlighted text", markdown)
+        self.assertIn("- Method: regression model", markdown)
+        self.assertIn("- Results showed increased signal", markdown)
+        self.assertIn("- Limitation: small sample", markdown)
+        self.assertIn("- Maybe future hypothesis", markdown)
+        self.assertIn("- My own takeaway", markdown)
+        self.assertIn("- [p. 3 | highlight] Raw highlighted text", markdown)
         self.assertNotIn("AI-generated", markdown)
 
 
